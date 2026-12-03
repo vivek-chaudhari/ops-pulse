@@ -1,0 +1,33 @@
+{
+  "name": "ops-pulse",
+  "version": "1.0.0",
+  "private": true,
+  "description": "OpsPulse - Service Operations Dashboard",
+  "workspaces": [
+    "api",
+    "ui"
+  ],
+  "scripts": {
+    "start": "concurrently -n API,UI -c blue,green \"npm --workspace=api run dev\" \"npm --workspace=ui run dev\"",
+    "dev": "npm start",
+    "build": "npm --workspace=api run build && npm --workspace=ui run build",
+    "test": "npm --workspace=api test",
+    "lint": "eslint . --max-warnings=0 && node scripts/check-naming.mjs",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "npm --workspace=api exec tsc -- --noEmit && npm --workspace=ui exec tsc -- --noEmit"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.15.0",
+    "concurrently": "^9.1.0",
+    "eslint": "^9.15.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-react": "^7.37.2",
+    "eslint-plugin-react-hooks": "^5.0.0",
+    "eslint-plugin-react-refresh": "^0.4.14",
+    "globals": "^15.12.0",
+    "prettier": "^3.3.3",
+    "typescript-eslint": "^8.15.0"
+  }
+}
