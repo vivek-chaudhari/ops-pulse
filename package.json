@@ -9,6 +9,7 @@
   ],
   "scripts": {
     "start": "concurrently -n API,UI -c blue,green \"npm --workspace=api run dev\" \"npm --workspace=ui run dev\"",
+    "start:prod": "npm --workspace=api run start",
     "dev": "npm start",
     "build": "npm --workspace=api run build && npm --workspace=ui run build",
     "test": "npm --workspace=api test",

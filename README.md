@@ -35,12 +35,29 @@ Open `http://localhost:5173` in your browser. Vite proxies all `/api/*` requests
 ### Other Root Commands
 
 ```bash
-npm test          # Run Jest unit tests for backend data handling and analytics
-npm run lint      # Run ESLint rules and kebab-case filename checks
-npm run typecheck # Run strict TypeScript checks across api and ui
+npm test             # Run Jest unit tests for backend data handling and analytics
+npm run lint         # Run ESLint rules and kebab-case filename checks
+npm run typecheck    # Run strict TypeScript checks across api and ui
 npm run format:check # Verify Prettier formatting
-npm run build     # Type-check and build both api and ui workspaces
+npm run build        # Type-check and build both api and ui workspaces
+npm run start:prod   # Start the compiled Express server (serves API + ui/dist)
 ```
+
+## Deploying to Render (Single Free Web Service)
+
+1. Push this repository to GitHub and create a **New Web Service** on Render connected to the repository.
+2. Configure the service settings:
+   - **Environment:** `Node`
+   - **Root Directory:** _(leave blank / repository root)_
+   - **Build Command:** `npm install && npm run build`
+   - **Start Command:** `npm run start:prod`
+   - **Health Check Path:** `/api/health`
+   - **Instance Type:** `Free`
+3. Optional environment variables:
+   - `NODE_ENV=production` (automatically set by Render; causes Express to serve compiled static assets from `ui/dist` with SPA fallback excluding `/api/*`).
+   - `PORT` is automatically injected by Render (falls back to `3000` locally); the Express server binds to `0.0.0.0`.
+
+In production, Express serves both `/api/*` endpoints and the compiled React bundle from `ui/dist` on a single port, while `api/data/service-usage.json` is loaded relative to the compiled `api/dist` directory. Local development (`npm start`) continues to run `tsx watch` on port `3000` and Vite on port `5173` with `/api` proxying.
 
 ## API Endpoints
 
